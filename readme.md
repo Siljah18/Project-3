@@ -75,12 +75,11 @@ Oma arvio projektista: **10/10 pistettä**
 - [W3Schools - The select element](https://www.w3schools.com/tags/tryit.asp?filename=tryhtml_select)
 - [MDN Web Docs - HTML input element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input)
 - [Fake Store API](https://fakestoreapi.com )
-- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array 
-https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort
-https://api.jquery.com/empty
-
-https://api.jquery.com/append
-https://learn.jquery.com/using-jquery-core/manipulating-elements
+- [MDN Web Docs - Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
+- [MDN Web Docs - Array.sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)
+- [jQueury API - empty()](https://api.jquery.com/empty)
+- [jQueury API - append()](https://api.jquery.com/append)
+- [jQuery Learning Center - Manipulating Elements](https://learn.jquery.com/using-jquery-core/manipulating-elements)
 
 
 - Käytetty tekoälytyökalu: ChatGPT
