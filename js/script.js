@@ -7,26 +7,26 @@ const searchButton = document.getElementById("searchButton");
 const minPrice = document.getElementById("minPrice");
 const maxPrice = document.getElementById("maxPrice");
 const priceButton = document.getElementById("priceButton");
+const sortSelect = document.getElementById("sortSelect");
 
 // Tallennetaan haetut tuotteet API:sta
 let allProducts = [];
 
+
 // Haetaan tuotteet Fake Store API:sta
-fetch("https://fakestoreapi.com/products")
-    .then(response => {
-        if (!response.ok) {
-            throw new Error("Could not load products");
-        }
-        return response.json();
-    })
-    .then(data => {
-        // Tallenna tuotteet muuttujaan
+async function haeTuotteet() {
+    try {
+        // Haetaan Axios-kirjaston avulla tuotteet
+        const response = await axios.get("https://fakestoreapi.com/products");
+
+        // Tallennetaan haetut tuotteet
+        const data = response.data;
         allProducts = data;
 
         // Hae tuoteryhmät
         const categories = [...new Set(data.map(product => product.category))];
 
-        // tuoteryhmät lisätään valintalistaan
+        // Tuoteryhmät lisätään valintalistaan
         categories.forEach(category => {
             const option = document.createElement("option");
             option.value = category;
@@ -36,56 +36,53 @@ fetch("https://fakestoreapi.com/products")
 
         // Näytä tuotteet
         displayProducts(allProducts);
-    })
-    .catch(error => {
-        productList.textContent = "Could not load products. Please try again.";
-        console.log("Error:", error);
-    });
+    // Virheen käsittely
+    } catch (error) {
+    productList.textContent = "Could not load products. Please try again.";
+    console.log("Error:", error);
+    console.log("Error message:", error.message);
+    console.log("Error response:", error.response);
+}
+}
+
+// Käynnistetään tuotteiden haku
+haeTuotteet();
+
+
 
 // Näytä tuotteet sivulla
 function displayProducts(products) {
-    productList.innerHTML = "";
+    // Tyhjennetään tuotelista jQueryllä
+    $("#productList").empty();
 
     products.forEach(product => {
         // Luo kortti
-        const productCard = document.createElement("div");
-        productCard.classList.add("product-card");
+        const productCard = $("<div>").addClass("product-card");
+
         // Luo kuva
-        const image = document.createElement("img");
-        image.src = product.image;
-        image.alt = product.title;
+        const image = $("<img>")
+            .attr("src", product.image)
+            .attr("alt", product.title);
+
         // Lisää nimi, hinta ja kategoria
-        const title = document.createElement("h3");
-        title.textContent = product.title;
+        const title = $("<h3>").text(product.title);
+        const price = $("<p>").text("$" + product.price);
+        const category = $("<p>").text(product.category);
 
-        const price = document.createElement("p");
-        price.textContent = "$" + product.price;
+        // Lisää sisältö korttiin jQueryllä
+        productCard.append(image, title, price, category);
 
-        const category = document.createElement("p");
-        category.textContent = product.category;
-        // Lisää korttiin
-        productCard.appendChild(image);
-        productCard.appendChild(title);
-        productCard.appendChild(price);
-        productCard.appendChild(category);
-        // Lisää kortti sivulle
-        productList.appendChild(productCard);
+        // Lisää kortti sivulle jQueryllä
+        $("#productList").append(productCard);
     });
 }
 
-// Haun suoritus hakupainikkeella
-searchButton.addEventListener("click", function() {
-    filterProducts();
-});
 
-// Tuotteiden suodatus kategorian vaihtuessa
-categorySelect.addEventListener("change", function() {
-    filterProducts();
-});
-// Hinnan suodatus kun suodatuspainiketta klikataan
-priceButton.addEventListener("click", function() {
-    filterProducts();
-});
+// Käsitellään painikkeiden klikkaukset ja kategoriavalikon tapahtumat jQueryllä
+$("#searchButton").on("click", filterProducts);
+$("#categorySelect").on("change", filterProducts);
+$("#priceButton").on("click", filterProducts);
+$("#sortSelect").on("change", filterProducts);
 
 // Hae ja suodata tuotteet
 function filterProducts() {
@@ -94,7 +91,7 @@ function filterProducts() {
 
     const min = minPrice.value === "" ? 0 : Number(minPrice.value);
     const max = maxPrice.value === "" ? Infinity : Number(maxPrice.value);
-
+    // Suodatetaan tuotteet
     const filteredProducts = allProducts.filter(product => {
         const matchesName = product.title.toLowerCase().includes(searchText);
         const matchesCategory = selectedCategory === "" || product.category === selectedCategory;
@@ -102,6 +99,25 @@ function filterProducts() {
 
         return matchesName && matchesCategory && matchesPrice;
     });
-    // Näytä suodatetut tuotteet
-    displayProducts(filteredProducts);
+   // Järjestetään tuotteet hinnan mukaan
+const sortValue = sortSelect.value;
+
+if (sortValue === "low") {
+    filteredProducts.sort((a, b) => a.price - b.price);
+} else if (sortValue === "high") {
+    filteredProducts.sort((a, b) => b.price - a.price);
+}
+
+// Näytä suodatetut tuotteet
+displayProducts(filteredProducts);
+
+// Näytä ilmoitus, jos tuotteita ei löydy
+if (filteredProducts.length === 0) {
+    Swal.fire({
+        title: "No products found!",
+        text: "Try another search.",
+        icon: "info",
+        confirmButtonText: "OK"
+    });
+}
 }

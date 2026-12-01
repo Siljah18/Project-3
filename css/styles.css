@@ -1,7 +1,7 @@
 body {
-    background-color: #1c1c1c;
+    background-color: #8d8181;
     color: white;
-    font-family: "Comic Sans MS", cursive, sans-serif;
+    font-family: 'Inter', sans-serif;
     text-align: center;
     margin: 0;
     padding: 30px;
@@ -9,17 +9,21 @@ body {
 
 /* Otsikko */
 h1 {
-    color: #d99bc9;
+    color: #140c12;
     font-size: 40px;
 }
-
+h2 {
+    font-size: 20px;
+    margin-top: 30px;
+}
 /* Hakukenttä */
 
 #searchInput {
     padding: 12px;
-    width: 250px;
+    width: 170px;
     border: none;
     border-radius: 5px;
+    margin: 0;
 }
 
 /* Hintakentät */
@@ -27,16 +31,25 @@ h1 {
 #maxPrice {
     padding: 10px;
     width: 70px;
+    height: 40px;
     border: none;
     border-radius: 5px;
 }
+
+#searchButton {
+    margin-top: 0;
+    height: 45px;
+}
+
 /* Hakupainike */
 button {
-    padding: 12px 20px;
-    background-color: #d064b7;
+    padding: 8px 14px;
+    background-color: #8e44ad;
+    color: white;
     border: none;
     border-radius: 5px;
     cursor: pointer;
+    font-size: 14px;
 }
 
 /* Painike hiiren ollessa päällä */
@@ -70,7 +83,11 @@ button:hover {
     padding: 10px;
     border-radius: 5px;
 }
-
+#priceButton {
+    background-color: #8e44ad;
+    color: white;
+    height: 40px;
+}
 /* Tuotteen nimi */
 .product-card h3 {
     font-size: 16px;
@@ -81,10 +98,14 @@ button:hover {
     color: #e5cce4;
 }
 /* Kategorian valinta */
-select {
+#categorySelect {
     padding: 12px;
     width: 250px;
-    border-radius: 3px;
-    border: none;
+    margin: 0 auto;
+    border-radius: 5px;
     font-size: 16px;
+}
+#sortSelect {
+    width: 250px;
+    margin: 0 auto;
 }
