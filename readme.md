@@ -50,7 +50,7 @@ Käytin HTML:ää sivun rakenteen tekemiseen, esimerkiksi hakukenttiin ja painik
 
 ## Kuvakaappaukset
 
-![Kuvakaappaus sovelluksesta](img/img.png)
+![Kuvakaappaus sovelluksesta](img/img1.png)
 ![Kuvakaappaus sovelluksesta](img/img2.png)
 
 ## Tunnetut virheet / puutteet
