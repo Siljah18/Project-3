@@ -6,7 +6,7 @@
 
 ### Projektin idea
 
-Käyttäjä voi etsiä tuotteita. Sovellus hakee tuotteiden tietoja Fake Store API:sta. Käyttäjä voi etsiä hakusanalla tai valita kategorian.  Verkkosivulla näkyy tuotteen nimi, kuva, hinta sekä kategoria. 
+Käyttäjä voi etsiä tuotteita. Sovellus hakee tuotteiden tietoja Fake Store API:sta. Käyttäjä voi etsiä hakusanalla tai valita kategorian.  Verkkosivulla näkyy tuotteen nimi, kuva, hinta sekä kategoria. Tarkoituksena on käyttää ulkoisia kirjastoja, kuten Axiosia, jQueryä ja SweetAlert2:ta projektissa.
 
 ### Suunnitellut toiminnot
 
@@ -31,7 +31,7 @@ Käyttäjä voi etsiä tuotteita. Sovellus hakee tuotteiden tietoja Fake Store A
 
 ## Teknologiat
 
-Käytin HTML:ää sivun rakenteen tekemiseen, esimerkiksi hakukenttiin ja painikkeisiin. CSS:ää käytin hienon ulkoasun toteuttamiseen, eli fonttien, painikkeiden ja asettelun muokkaamiseen. Bootstrapia käytin tässä tukena auttamaan tekemään sivusta siistimmän. JavaScriptiä käytin toimintojen toimivuuden mahdollistamiseen. Käytin myös jQueryä lisäämään ja poistamaan tuotteet verkkosivulta. Käytin Axios-kirjastoa hakemaan tuotetiedot API-rajapinnasta.
+Käytin HTML:ää sivun rakenteen tekemiseen, esimerkiksi hakukenttiin ja painikkeisiin. CSS:ää käytin hienon ulkoasun toteuttamiseen, eli fonttien, painikkeiden ja asettelun muokkaamiseen. Bootstrapia käytin tässä tukena auttamaan tekemään sivusta siistimmän. JavaScriptiä käytin toimintojen toimivuuden mahdollistamiseen. Käytin myös jQueryä lisäämään ja poistamaan tuotteet verkkosivulta. Käytin Axios-kirjastoa hakemaan tuotetiedot API-rajapinnasta. Lisäksi, SweetAlert2 -kirjasto oli käytössä popup-ikkunailmoitukseen, kun tuotteita ei löytynyt. 
 
 ## Sovelluksen käyttö
 
