@@ -91,6 +91,7 @@ function filterProducts() {
 
     const min = minPrice.value === "" ? 0 : Number(minPrice.value);
     const max = maxPrice.value === "" ? Infinity : Number(maxPrice.value);
+    
     // Suodatetaan tuotteet
     const filteredProducts = allProducts.filter(product => {
         const matchesName = product.title.toLowerCase().includes(searchText);

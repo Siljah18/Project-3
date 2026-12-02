@@ -21,8 +21,8 @@ Käyttäjä voi etsiä tuotteita. Sovellus hakee tuotteiden tietoja Fake Store A
 
 ## Verkkolinkit
 
-- **Julkaistu sovellus:** []
-- **GitHub-repositorio:** []
+- **Julkaistu sovellus:** [https://productstore-project3.netlify.app]
+- **GitHub-repositorio:** [https://github.com/Siljah18/Project-3]
 - **Projektin videoesittely:** []
 
 ## Tietoja sovelluksesta
