@@ -23,7 +23,7 @@ Käyttäjä voi etsiä tuotteita. Sovellus hakee tuotteiden tietoja Fake Store A
 
 - **Julkaistu sovellus:** [https://productstore-project3.netlify.app]
 - **GitHub-repositorio:** [https://github.com/Siljah18/Project-3]
-- **Projektin videoesittely:** []
+- **Projektin videoesittely:** [https://video.laurea.fi/media/Project+3+-+Product+store/0_cjjrg8p7]
 
 ## Tietoja sovelluksesta
 
